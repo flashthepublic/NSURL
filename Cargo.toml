@@ -1,0 +1,23 @@
+[package]
+name = "redseat-url-lam"
+version = "0.3.0"
+edition = "2021"
+
+[lib]
+crate_type = ["cdylib"]
+[build]
+target = "wasm32-unknown-unknown"
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[dependencies]
+extism-pdk = "1.1.0"
+rs-plugin-common-interfaces = "0.53.0"
+url = "2.5.0"
+
+# Debug builds keep file:line in backtraces, not full variable info, and dependencies
+# carry none: each build kept in target/ is several times smaller.
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+debug = false
