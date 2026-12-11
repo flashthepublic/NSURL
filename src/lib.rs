@@ -158,11 +158,6 @@ pub fn parse_url(url: String) -> FnResult<RsLink> {
             let id = splitted.get(3).unwrap().to_string();
             let link = RsLink {platform: "socialmediagirls".into(), kind: Some(RsLinkType::Profile), id: id.clone(), file: None, user: None, plugin: Some("lamruil".into())};
             Ok(link)
-    } else if parsed_url.host_str().unwrap_or("") == "simpcity.su" && url.contains("/threads/") {
-
-        let id = splitted.get(3).unwrap().to_string();
-        let link = RsLink {platform: "simpcity".into(), kind: Some(RsLinkType::Profile), id: id.clone(), file: None, user: None, plugin: Some("lamruil".into())};
-        Ok(link)
     } else if parsed_url.host_str().unwrap_or("") == "coomer.su" {
         if url.contains("/post/") {
             let site = splitted.get(2).unwrap().to_string();
@@ -252,12 +247,6 @@ pub fn expand_link(link: RsLink) -> FnResult<String> {
     } else if link.platform == "socialmediagirls" {
         if link.kind == Some(RsLinkType::Profile) {
             Ok(format!("https://forums.socialmediagirls.com/threads/{}/", link.id))
-        } else {
-            Err(WithReturnCode::new(extism_pdk::Error::msg("Not supported"), 404))
-        }
-    } else if link.platform == "simpcity" {
-        if link.kind == Some(RsLinkType::Profile) {
-            Ok(format!("https://simpcity.su/threads/{}/", link.id))
         } else {
             Err(WithReturnCode::new(extism_pdk::Error::msg("Not supported"), 404))
         }
