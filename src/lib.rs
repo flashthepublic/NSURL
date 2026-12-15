@@ -21,7 +21,7 @@ const fn parse_version(digits: &str) -> u16 {
 #[plugin_fn]
 pub fn infos() -> FnResult<Json<PluginInformation>> {
     Ok(Json(
-        PluginInformation { name: "NSURL".into(), capabilities: vec![PluginType::UrlParser], version: PLUGIN_VERSION, interface_version: 1, publisher: "lamruil".into(), description: "Parse more".into(), ..Default::default() }
+        PluginInformation { name: "NSURL".into(), capabilities: vec![PluginType::UrlParser], version: PLUGIN_VERSION, interface_version: 1, publisher: "lamruil".into(), description: "Parse more".into(), repo: Some("https://github.com/flashthepublic/NSURL".into()), ..Default::default() }
     ))
 }
 
