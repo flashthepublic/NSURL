@@ -1,6 +1,6 @@
 [package]
 name = "nsurl"
-version = "0.6.0"
+version = "0.7.0"
 edition = "2021"
 
 [lib]
@@ -11,7 +11,7 @@ target = "wasm32-unknown-unknown"
 
 [dependencies]
 extism-pdk = "1.1.0"
-rs-plugin-common-interfaces = "0.53.0"
+rs-plugin-common-interfaces = "0.59.0"
 url = "2.5.0"
 
 # Debug builds keep file:line in backtraces, not full variable info, and dependencies
